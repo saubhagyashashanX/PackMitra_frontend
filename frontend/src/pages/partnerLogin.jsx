@@ -1,81 +1,56 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
 export default function PartnerLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const login = async () => {
-    if (!email || !password) {
-      alert("Please enter email and password");
-      return;
-    }
-
     try {
-      setLoading(true);
-
       const res = await axios.post(
         "http://127.0.0.1:5000/api/partners/login",
         { email, password }
       );
 
-      // ✅ SAVE AUTH DATA
       localStorage.setItem("token", res.data.token);
-      localStorage.setItem("partner", JSON.stringify(res.data.partner));
-
-      alert("Login successful");
-
-      // ✅ REDIRECT TO DASHBOARD
-      window.location.href = "/partner/dashboard";
-
+      alert(res.data.message);
+      navigate("/dashboard");
     } catch (err) {
-      // ✅ PROPER ERROR HANDLING
-      if (err.response) {
-        alert(err.response.data.message);
-      } else {
-        alert("Server error. Try again.");
-      }
-    } finally {
-      setLoading(false);
+      alert(err.response?.data?.message || "Login failed");
     }
   };
 
   return (
-    <div style={{ maxWidth: "400px", margin: "40px auto" }}>
-      <h2>Partner Login</h2>
+    <div className="page-container">
+      <div className="rocket-card">
+        <h2 className="section-title"> Access Your Account</h2>
 
-      <input
-        type="email"
-        placeholder="Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        style={{ width: "100%", padding: "10px", marginBottom: "10px" }}
-      />
+        <input
+          type="email"
+          placeholder="Registered Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
 
-      <input
-        type="password"
-        placeholder="Password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        style={{ width: "100%", padding: "10px", marginBottom: "10px" }}
-      />
+        <br /><br />
 
-      <button
-        onClick={login}
-        disabled={loading}
-        style={{
-          width: "100%",
-          padding: "10px",
-          background: "#2563eb",
-          color: "white",
-          border: "none",
-          cursor: "pointer"
-        }}
-      >
-        {loading ? "Logging in..." : "Login"}
-      </button>
+        <input
+          type="password"
+          placeholder="Enter your Access Key"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+
+        <br /><br />
+
+        <button className="btn-primary" onClick={login}>
+           Enter Control Panel
+        </button>
+      </div>
     </div>
   );
 }
+
 

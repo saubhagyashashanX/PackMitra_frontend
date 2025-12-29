@@ -5,7 +5,14 @@ import jwt from "jsonwebtoken";
 // ================= REGISTER =================
 export const registerPartner = async (req, res) => {
   try {
-    const { companyName, ownerName, email, phone, password } = req.body;
+    const {
+      companyName,
+      ownerName,
+      email,
+      phone,
+      password,
+      basePrice,
+    } = req.body;
 
     if (!companyName || !ownerName || !email || !phone || !password) {
       return res.status(400).json({ message: "All fields are required" });
@@ -24,14 +31,14 @@ export const registerPartner = async (req, res) => {
       email,
       phone,
       password: hashedPassword,
-      status: "pending"
+      basePrice: basePrice || undefined,
+      status: "pending",
     });
 
     res.status(201).json({
       message: "Registration successful. Await admin approval.",
-      partner
+      partner,
     });
-
   } catch (error) {
     console.error("REGISTER ERROR:", error);
     res.status(500).json({ message: "Server error during registration" });
@@ -49,17 +56,16 @@ export const loginPartner = async (req, res) => {
     }
 
     if (partner.status === "pending") {
-  return res.status(403).json({
-    message: "Your account is under review. Please wait for admin approval."
-  });
-}
+      return res.status(403).json({
+        message: "Your account is under review. Please wait for admin approval.",
+      });
+    }
 
-if (partner.status === "rejected") {
-  return res.status(403).json({
-    message: "Your account has been rejected. Please contact support."
-  });
-}
-
+    if (partner.status === "rejected") {
+      return res.status(403).json({
+        message: "Your account has been rejected. Please contact support.",
+      });
+    }
 
     const isMatch = await bcrypt.compare(password, partner.password);
     if (!isMatch) {
@@ -75,12 +81,26 @@ if (partner.status === "rejected") {
     res.json({
       message: "Login successful",
       token,
-      partner
+      partner,
     });
-
   } catch (error) {
     console.error("LOGIN ERROR:", error);
     res.status(500).json({ message: "Server error during login" });
+  }
+};
+
+// ================= PUBLIC / CUSTOMER =================
+// Partners that customers can choose from while booking
+export const getAvailablePartners = async (req, res) => {
+  try {
+    const partners = await Partner.find({ status: "approved" })
+      .sort({ basePrice: 1 })
+      .select("companyName basePrice rating totalRatings cities services");
+
+    res.json(partners);
+  } catch (error) {
+    console.error("AVAILABLE PARTNERS ERROR:", error);
+    res.status(500).json({ message: "Failed to fetch available partners" });
   }
 };
 
@@ -111,7 +131,3 @@ export const rejectPartner = async (req, res) => {
     res.status(500).json({ message: "Rejection failed" });
   }
 };
-
-
-
-

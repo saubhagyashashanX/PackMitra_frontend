@@ -1,38 +1,40 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import AdminPanel from "./pages/adminPanel";
-import PartnerLogin from "./pages/partnerLogin";
+import MainLayout from "./layouts/mainlayouts";
+
+import Home from "./pages/Home";
+import Booking from "./pages/Booking";
 import PartnerRegister from "./pages/partnerRegister";
+import PartnerLogin from "./pages/partnerLogin";
 import PartnerDashboard from "./pages/partnerDashboard";
+import AdminPanel from "./pages/adminPanel";
+import Track from "./pages/Track";
+import FAQ from "./pages/FAQ";
+import Terms from "./pages/Terms";
 
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-
-        {/* Home page → Register + Login */}
-        <Route
-          path="/"
-          element={
-            <>
-              <PartnerRegister />
-              <hr />
-              <PartnerLogin />
-            </>
-          }
-        />
-
-        {/* Partner Dashboard */}
-        <Route path="/dashboard" element={<PartnerDashboard />} />
-
-        {/* Admin Panel */}
-        <Route path="/admin" element={<AdminPanel />} />
-
-      </Routes>
+      <MainLayout>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/book" element={<Booking />} />
+          <Route path="/track" element={<Track />} />
+          {/* Match the partner registration link path so the page isn't blank */}
+          <Route path="/partner/register" element={<PartnerRegister />} />
+          <Route path="/partner/login" element={<PartnerLogin />} />
+          <Route path="/dashboard" element={<PartnerDashboard />} />
+          <Route path="/admin" element={<AdminPanel />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/terms" element={<Terms />} />
+        </Routes>
+      </MainLayout>
     </BrowserRouter>
   );
 }
 
 export default App;
+
+
 
 
 

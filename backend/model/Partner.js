@@ -10,7 +10,17 @@ const partnerSchema = new mongoose.Schema(
 
     services: [String],
     cities: [String],
-    basePrice: Number,
+    basePrice: Number, // e.g. price per km or per move
+
+    // Simple rating model so customers can compare partners
+    rating: {
+      type: Number,
+      default: 4.5,
+    },
+    totalRatings: {
+      type: Number,
+      default: 0,
+    },
 
     verified: {
       type: Boolean,
