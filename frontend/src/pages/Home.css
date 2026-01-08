@@ -6,7 +6,7 @@
   justify-content: center;
   align-items: flex-start;
   padding: 0 10vw;
-  background: linear-gradient(135deg, rgba(0, 123, 255, 0.85) 0%, rgba(0, 86, 179, 0.9) 100%),
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.85) 0%, rgba(109, 40, 217, 0.9) 100%),
     url('https://images.unsplash.com/photo-1601581875101-0b5b875b3a0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
   background-attachment: fixed;
   color: #ffffff;
@@ -68,7 +68,7 @@
   padding: 14px 28px;
   border-radius: 999px;
   background: #ffffff;
-  color: #007bff;
+  color: #7c3aed;
   font-weight: 600;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
   cursor: pointer;
@@ -94,7 +94,7 @@
   transform: translateY(-2px) scale(1.03);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
   background: #f8f9fa;
-  color: #0056b3;
+  color: #6d28d9;
 }
 
 .btn-secondary:hover {
@@ -130,7 +130,7 @@
 
 .stat-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 32px rgba(0, 123, 255, 0.15);
+  box-shadow: 0 12px 32px rgba(124, 58, 237, 0.15);
 }
 
 .stat-icon {
@@ -141,7 +141,7 @@
 .stat-number {
   font-size: 2.5rem;
   font-weight: 800;
-  color: #007bff;
+  color: #7c3aed;
   margin-bottom: 8px;
 }
 
@@ -189,7 +189,7 @@
 
 .feature-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 32px rgba(0, 123, 255, 0.15);
+  box-shadow: 0 12px 32px rgba(124, 58, 237, 0.15);
 }
 
 .feature-icon {
@@ -213,7 +213,7 @@
 /* How It Works Section */
 .how-it-works-section {
   padding: 80px 10vw;
-  background: linear-gradient(135deg, rgba(0, 123, 255, 0.05) 0%, rgba(0, 86, 179, 0.08) 100%);
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.05) 0%, rgba(0, 86, 179, 0.08) 100%);
 }
 
 .how-it-works-container {
@@ -241,14 +241,14 @@
 
 .step-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 32px rgba(0, 123, 255, 0.2);
-  border-color: #007bff;
+  box-shadow: 0 12px 32px rgba(124, 58, 237, 0.2);
+  border-color: #7c3aed;
 }
 
 .step-number {
   width: 60px;
   height: 60px;
-  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
   color: #ffffff;
   border-radius: 50%;
   display: flex;
@@ -257,7 +257,7 @@
   font-size: 1.5rem;
   font-weight: 800;
   margin: 0 auto 20px;
-  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
 }
 
 .step-card h3 {
@@ -276,7 +276,7 @@
 /* CTA Section */
 .cta-section {
   padding: 80px 10vw;
-  background: linear-gradient(135deg, rgba(0, 123, 255, 0.9) 0%, rgba(0, 86, 179, 0.95) 100%),
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.9) 0%, rgba(109, 40, 217, 0.95) 100%),
     url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
   background-attachment: fixed;
   text-align: center;
@@ -320,7 +320,7 @@
   display: inline-block;
   padding: 16px 40px;
   background: #ffffff;
-  color: #007bff;
+  color: #7c3aed;
   font-weight: 700;
   font-size: 1.1rem;
   border-radius: 999px;
@@ -333,7 +333,7 @@
   transform: translateY(-4px) scale(1.05);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
   background: #f8f9fa;
-  color: #0056b3;
+  color: #6d28d9;
 }
 
 /* Footer */
@@ -387,7 +387,7 @@
 }
 
 .footer-section ul li a:hover {
-  color: #007bff;
+  color: #7c3aed;
 }
 
 .footer-bottom {

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import API from "../config/api";
 import "./book.css";
 
 function Booking() {
@@ -47,7 +48,7 @@ function Booking() {
       setFindingOptions(true);
 
       const res = await axios.post(
-        "http://127.0.0.1:5000/api/bookings/options",
+        `${API}/bookings/options`,
         {
           pickupCity,
           dropCity,
@@ -81,7 +82,7 @@ function Booking() {
   const handlePayment = async (bookingId, amount) => {
     try {
       // Create payment order
-      const orderRes = await axios.post("http://127.0.0.1:5000/api/payments/order", {
+      const orderRes = await axios.post(`${API}/payments/order`, {
         bookingId,
         amount,
       });
@@ -99,7 +100,7 @@ function Booking() {
         handler: async function (response) {
           try {
             // Verify payment
-            const verifyRes = await axios.post("http://127.0.0.1:5000/api/payments/verify", {
+            const verifyRes = await axios.post(`${API}/payments/verify`, {
               orderId: response.razorpay_order_id,
               paymentId: response.razorpay_payment_id,
               signature: response.razorpay_signature,
@@ -121,7 +122,7 @@ function Booking() {
           email: "", // Can be added if email field is available
         },
         theme: {
-          color: "#007bff", // Updated to match new blue theme
+          color: "#7c3aed", // Updated to match new purple theme
         },
         // Enable all payment methods
         method: {
@@ -191,7 +192,7 @@ function Booking() {
       setLoading(true);
 
       // Create booking first
-      const bookingRes = await axios.post("http://127.0.0.1:5000/api/bookings", {
+      const bookingRes = await axios.post(`${API}/bookings`, {
         customerName,
         customerPhone,
         pickupCity,

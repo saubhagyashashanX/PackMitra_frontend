@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import API from "../config/api";
 
 export default function PartnerLogin() {
   const [email, setEmail] = useState("");
@@ -10,7 +11,7 @@ export default function PartnerLogin() {
   const login = async () => {
     try {
       const res = await axios.post(
-        "http://127.0.0.1:5000/api/partners/login",
+        `${API}/partners/login`,
         { email, password }
       );
 

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import API from "../config/api";
 import "./track.css";
 
 function Track() {
@@ -16,9 +17,7 @@ function Track() {
     try {
       setLoading(true);
       const res = await axios.get(
-        `http://127.0.0.1:5000/api/bookings/by-phone/${encodeURIComponent(
-          phone
-        )}`
+        `${API}/bookings/by-phone/${encodeURIComponent(phone)}`
       );
       setBookings(res.data || []);
       if (res.data.length === 0) {

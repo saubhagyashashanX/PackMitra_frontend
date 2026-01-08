@@ -5,7 +5,7 @@
   justify-content: center;
   align-items: center;
   padding: 40px 16px;
-  background: linear-gradient(135deg, rgba(0, 123, 255, 0.9) 0%, rgba(0, 86, 179, 0.95) 100%),
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.9) 0%, rgba(109, 40, 217, 0.95) 100%),
     url('https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
   background-attachment: fixed;
   position: relative;
@@ -79,8 +79,8 @@
 }
 
 .booking-select:focus {
-  border-color: #007bff;
-  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
   background-color: #ffffff;
 }
 
@@ -93,16 +93,16 @@
   font-weight: 600;
   font-size: 15px;
   cursor: pointer;
-  background: #007bff;
+  background: #7c3aed;
   color: #ffffff;
-  box-shadow: 0 10px 26px rgba(0, 123, 255, 0.4);
+  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.4);
   transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
 .booking-btn:hover:enabled {
   transform: translateY(-1px);
-  box-shadow: 0 14px 32px rgba(0, 123, 255, 0.5);
-  background: #0056b3;
+  box-shadow: 0 14px 32px rgba(124, 58, 237, 0.5);
+  background: #6d28d9;
 }
 
 .booking-btn:disabled {
@@ -159,16 +159,16 @@
 }
 
 .partner-card:hover {
-  border-color: #007bff;
-  box-shadow: 0 10px 24px rgba(0, 123, 255, 0.3);
+  border-color: #7c3aed;
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.3);
   transform: translateY(-1px);
   background: rgba(255, 255, 255, 1);
 }
 
 .partner-card.active {
-  border-color: #007bff;
-  box-shadow: 0 14px 32px rgba(0, 123, 255, 0.4);
-  background: #007bff;
+  border-color: #7c3aed;
+  box-shadow: 0 14px 32px rgba(124, 58, 237, 0.4);
+  background: #7c3aed;
 }
 
 .partner-name {
@@ -195,7 +195,7 @@
 
 .partner-price {
   font-weight: 600;
-  color: #007bff;
+  color: #7c3aed;
 }
 
 .partner-card.active .partner-price {
@@ -214,9 +214,9 @@
 .payment-methods-info {
   margin-top: 24px;
   padding: 20px;
-  background: linear-gradient(135deg, rgba(0, 123, 255, 0.05) 0%, rgba(0, 86, 179, 0.08) 100%);
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.05) 0%, rgba(0, 86, 179, 0.08) 100%);
   border-radius: 12px;
-  border: 1px solid rgba(0, 123, 255, 0.2);
+  border: 1px solid rgba(124, 58, 237, 0.2);
 }
 
 .payment-methods-title {

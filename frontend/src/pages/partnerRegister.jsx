@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import API from "../config/api";
 
 
 export default function PartnerRegister() {
@@ -19,7 +20,7 @@ export default function PartnerRegister() {
 
     try {
       const res = await axios.post(
-        "http://127.0.0.1:5000/api/partners/register",
+        `${API}/partners/register`,
         {
           companyName,
           ownerName,

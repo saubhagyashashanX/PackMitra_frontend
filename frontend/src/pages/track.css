@@ -4,7 +4,7 @@
   justify-content: center;
   align-items: center;
   padding: 40px 16px;
-  background: linear-gradient(135deg, rgba(0, 123, 255, 0.9) 0%, rgba(0, 86, 179, 0.95) 100%),
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.9) 0%, rgba(109, 40, 217, 0.95) 100%),
     url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
   background-attachment: fixed;
   position: relative;
@@ -63,16 +63,16 @@
   font-weight: 600;
   font-size: 15px;
   cursor: pointer;
-  background: #007bff;
+  background: #7c3aed;
   color: #ffffff;
-  box-shadow: 0 10px 25px rgba(0, 123, 255, 0.4);
+  box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
   transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
 .track-btn:hover:enabled {
   transform: translateY(-1px);
-  box-shadow: 0 14px 32px rgba(0, 123, 255, 0.5);
-  background: #0056b3;
+  box-shadow: 0 14px 32px rgba(124, 58, 237, 0.5);
+  background: #6d28d9;
 }
 
 .track-btn:disabled {
@@ -127,12 +127,12 @@
 }
 
 .status-in-progress {
-  background: #007bff;
+  background: #7c3aed;
   color: #ffffff;
 }
 
 .status-completed {
-  background: #28a745;
+  background: #10b981;
   color: #ffffff;
 }
 
@@ -160,8 +160,8 @@
 
 .dot.active,
 .dot.done {
-  background: #007bff;
-  border-color: #007bff;
+  background: #7c3aed;
+  border-color: #7c3aed;
 }
 
 .line {
@@ -171,7 +171,7 @@
 }
 
 .line.active {
-  background: #007bff;
+  background: #7c3aed;
 }
 
 .timeline-labels {

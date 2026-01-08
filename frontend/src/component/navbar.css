@@ -28,7 +28,7 @@
 }
 
 .logo-primary {
-  color: #007bff;
+  color: #7c3aed;
 }
 
 .logo-accent {
@@ -54,14 +54,14 @@
 }
 
 .nav-link:hover {
-  color: #007bff;
+  color: #7c3aed;
   background-color: #f8f9fa;
 }
 
 .nav-link-active {
-  background: #007bff;
+  background: #7c3aed;
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(0, 123, 255, 0.3);
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
 }
 
 .nav-link-active:hover {
@@ -71,7 +71,7 @@
 .nav-cta {
   padding: 8px 18px;
   border-radius: 999px;
-  background: #007bff;
+  background: #7c3aed;
   color: #ffffff !important;
   border-bottom: none !important;
 }

@@ -46,7 +46,7 @@ body {
 
 .card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 0 45px rgba(255, 247, 0, 0.6);
+  box-shadow: 0 0 45px rgba(124, 58, 237, 0.6);
 }
 
 .card p {
@@ -89,7 +89,12 @@ body {
 }
 
 .badge.in-progress {
-  background: #007bff;
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.badge.completed {
+  background: #10b981;
   color: #ffffff;
 }
 
@@ -135,5 +140,5 @@ body {
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 25px rgba(255, 247, 0, 0.7);
+  box-shadow: 0 0 25px rgba(124, 58, 237, 0.5);
 }
