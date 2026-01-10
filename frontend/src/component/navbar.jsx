@@ -5,8 +5,8 @@ import "./navbar.css";
 function Navbar() {
   const [isAdmin, setIsAdmin] = useState(false);
 
-  useEffect(() => {
-    // Check if user is admin
+  const checkAdminRole = () => {
+    // Check if user is admin from localStorage
     const partnerStr = localStorage.getItem("partner");
     if (partnerStr) {
       try {
@@ -15,7 +15,27 @@ function Navbar() {
       } catch (err) {
         setIsAdmin(false);
       }
+    } else {
+      setIsAdmin(false);
     }
+  };
+
+  useEffect(() => {
+    // Check admin role on mount
+    checkAdminRole();
+
+    // Listen for storage changes (when user logs in/out)
+    const handleStorageChange = () => {
+      checkAdminRole();
+    };
+
+    window.addEventListener("storage", handleStorageChange);
+    window.addEventListener("login", handleStorageChange); // Custom event for same-window updates
+
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("login", handleStorageChange);
+    };
   }, []);
 
   return (

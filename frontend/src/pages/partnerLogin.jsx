@@ -21,12 +21,11 @@ export default function PartnerLogin() {
       
       alert(res.data.message);
       
-      // Redirect based on role
-      if (res.data.partner.role === "admin") {
-        navigate("/admin");
-      } else {
-        navigate("/dashboard");
-      }
+      // Trigger custom event to update navbar before navigation
+      window.dispatchEvent(new Event("login"));
+      
+      // Redirect all users to dashboard (admins can navigate to /admin manually via navbar)
+      navigate("/dashboard");
     } catch (err) {
       alert(err.response?.data?.message || "Login failed");
     }
