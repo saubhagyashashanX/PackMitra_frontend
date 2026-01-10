@@ -36,8 +36,14 @@ function Navbar() {
           >
             Partner Login
           </NavLink>
-          {/* Admin link is intentionally hidden from the public navbar.
-              You can still access /admin directly in the browser. */}
+          <NavLink
+            to="/admin"
+            className={({ isActive }) =>
+              `nav-link${isActive ? " nav-link-active" : ""}`
+            }
+          >
+            Admin
+          </NavLink>
         </nav>
       </div>
     </header>

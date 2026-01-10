@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import API from "../config/api";
 import "./styles/admin.css";
 
 function PartnerDashboard() {
+  const navigate = useNavigate();
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -39,7 +41,7 @@ function PartnerDashboard() {
       if (err.response?.status === 401) {
         localStorage.removeItem("token");
         setTimeout(() => {
-          window.location.href = "/partner/login";
+          navigate("/partner/login");
         }, 2000);
       }
     } finally {
@@ -88,7 +90,7 @@ function PartnerDashboard() {
   /* ================= LOGOUT ================= */
   const handleLogout = () => {
     localStorage.removeItem("token");
-    window.location.href = "/partner/login";
+    navigate("/partner/login");
   };
 
   /* ================= UI ================= */
