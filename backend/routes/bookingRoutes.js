@@ -9,7 +9,7 @@ import {
   getBookingsByPhone,
   getPartnerBookings,
 } from "../controller/bookingController.js";
-import { authenticatePartner } from "../middleware/auth.js";
+import { authenticatePartner, requireAdmin } from "../middleware/auth.js";
 
 const router = express.Router();
 
@@ -22,11 +22,11 @@ router.post("/options", getBookingOptions);
 /* Customer tracking by phone */
 router.get("/by-phone/:phone", getBookingsByPhone);
 
-/* Get all bookings (admin) */
-router.get("/", getAllBookings);
+/* Get all bookings (admin) - requires admin role */
+router.get("/", requireAdmin, getAllBookings);
 
-/* Assign booking to partner (admin) */
-router.put("/assign/:id", assignBooking);
+/* Assign booking to partner (admin) - requires admin role */
+router.put("/assign/:id", requireAdmin, assignBooking);
 
 router.put("/start/:id", authenticatePartner, startBooking);
 router.put("/complete/:id", authenticatePartner, completeBooking);

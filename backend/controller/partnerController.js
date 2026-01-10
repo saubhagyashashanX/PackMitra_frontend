@@ -72,16 +72,29 @@ export const loginPartner = async (req, res) => {
       return res.status(401).json({ message: "Invalid credentials" });
     }
 
+    // Get role from partner document, default to "partner"
+    const role = partner.role || "partner";
+
     const token = jwt.sign(
-      { id: partner._id, role: "partner" },
+      { id: partner._id, role: role },
       process.env.JWT_SECRET || "secret",
       { expiresIn: "1d" }
     );
 
+    // Return partner data without sensitive information
+    const partnerData = {
+      _id: partner._id,
+      email: partner.email,
+      role: role,
+      status: partner.status,
+      companyName: partner.companyName,
+      ownerName: partner.ownerName
+    };
+
     res.json({
       message: "Login successful",
       token,
-      partner,
+      partner: partnerData,
     });
   } catch (error) {
     console.error("LOGIN ERROR:", error);

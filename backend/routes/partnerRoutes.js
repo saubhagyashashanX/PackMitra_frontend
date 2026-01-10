@@ -7,6 +7,7 @@ import {
   rejectPartner,
   getAvailablePartners,
 } from "../controller/partnerController.js";
+import { requireAdmin } from "../middleware/auth.js";
 
 const router = express.Router();
 
@@ -17,12 +18,12 @@ router.post("/login", loginPartner);
 // Customer-facing list of approved partners
 router.get("/available", getAvailablePartners);
 
-// Admin: list all partners
-router.get("/", getAllPartners);
+// Admin: list all partners (requires admin role)
+router.get("/", requireAdmin, getAllPartners);
 
-// ADMIN ACTIONS
-router.put("/approve/:id", approvePartner);
-router.put("/reject/:id", rejectPartner);
+// ADMIN ACTIONS (require admin role)
+router.put("/approve/:id", requireAdmin, approvePartner);
+router.put("/reject/:id", requireAdmin, rejectPartner);
 
 export default router;
 

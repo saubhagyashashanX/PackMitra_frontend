@@ -31,6 +31,11 @@ const partnerSchema = new mongoose.Schema(
       type: String,
       enum: ["pending", "approved", "rejected"],
       default: "pending"
+    },
+    role: {
+      type: String,
+      enum: ["partner", "admin"],
+      default: "partner"
     }
   },
   { timestamps: true }

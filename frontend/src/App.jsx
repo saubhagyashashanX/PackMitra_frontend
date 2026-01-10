@@ -11,6 +11,7 @@ import Track from "./pages/Track";
 import FAQ from "./pages/FAQ";
 import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
@@ -23,8 +24,22 @@ function App() {
           {/* Match the partner registration link path so the page isn't blank */}
           <Route path="/partner/register" element={<PartnerRegister />} />
           <Route path="/partner/login" element={<PartnerLogin />} />
-          <Route path="/dashboard" element={<PartnerDashboard />} />
-          <Route path="/admin" element={<AdminPanel />} />
+          <Route 
+            path="/dashboard" 
+            element={
+              <ProtectedRoute>
+                <PartnerDashboard />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/admin" 
+            element={
+              <ProtectedRoute requireAdmin={true}>
+                <AdminPanel />
+              </ProtectedRoute>
+            } 
+          />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="*" element={<NotFound />} />

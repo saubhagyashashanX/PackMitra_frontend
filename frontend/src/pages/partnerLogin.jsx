@@ -15,9 +15,18 @@ export default function PartnerLogin() {
         { email, password }
       );
 
+      // Store token and partner data in localStorage
       localStorage.setItem("token", res.data.token);
+      localStorage.setItem("partner", JSON.stringify(res.data.partner));
+      
       alert(res.data.message);
-      navigate("/dashboard");
+      
+      // Redirect based on role
+      if (res.data.partner.role === "admin") {
+        navigate("/admin");
+      } else {
+        navigate("/dashboard");
+      }
     } catch (err) {
       alert(err.response?.data?.message || "Login failed");
     }

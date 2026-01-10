@@ -8,29 +8,78 @@ function AdminPanel() {
   const [partners, setPartners] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [selectedPartner, setSelectedPartner] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   /* ---------------- FETCH DATA ---------------- */
 
   useEffect(() => {
+    // Check if user has admin role
+    const partnerStr = localStorage.getItem("partner");
+    if (!partnerStr) {
+      setError("No partner data found. Please login again.");
+      setLoading(false);
+      return;
+    }
+
+    try {
+      const partner = JSON.parse(partnerStr);
+      if (partner.role !== "admin") {
+        setError("Access denied. Admin privileges required.");
+        setLoading(false);
+        return;
+      }
+    } catch (err) {
+      setError("Error verifying admin access. Please login again.");
+      setLoading(false);
+      return;
+    }
+
     fetchPartners();
     fetchBookings();
   }, []);
 
   const fetchPartners = async () => {
     try {
-      const res = await axios.get(`${API}/partners`);
+      setLoading(true);
+      const token = localStorage.getItem("token");
+      const res = await axios.get(`${API}/partners`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
       setPartners(res.data);
+      setLoading(false);
     } catch (err) {
       console.error("Failed to load partners", err);
+      if (err.response?.status === 403) {
+        setError("Access denied. Admin privileges required.");
+        localStorage.removeItem("token");
+        localStorage.removeItem("partner");
+        setTimeout(() => {
+          window.location.href = "/partner/login";
+        }, 2000);
+      } else {
+        setError("Failed to load partners. Please try again.");
+      }
+      setLoading(false);
     }
   };
 
   const fetchBookings = async () => {
     try {
-      const res = await axios.get(`${API}/bookings`);
+      const token = localStorage.getItem("token");
+      const res = await axios.get(`${API}/bookings`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
       setBookings(res.data);
     } catch (err) {
       console.error("Failed to load bookings", err);
+      if (err.response?.status === 403) {
+        setError("Access denied. Admin privileges required.");
+      }
     }
   };
 
@@ -42,12 +91,21 @@ function AdminPanel() {
     }
 
     try {
-      await axios.put(`${API}/partners/approve/${partnerId}`);
+      const token = localStorage.getItem("token");
+      await axios.put(`${API}/partners/approve/${partnerId}`, {}, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
       alert("Partner approved successfully");
       fetchPartners();
     } catch (err) {
       console.error(err);
-      alert("Failed to approve partner");
+      if (err.response?.status === 403) {
+        alert("Access denied. Admin privileges required.");
+      } else {
+        alert("Failed to approve partner");
+      }
     }
   };
 
@@ -57,12 +115,21 @@ function AdminPanel() {
     }
 
     try {
-      await axios.put(`${API}/partners/reject/${partnerId}`);
+      const token = localStorage.getItem("token");
+      await axios.put(`${API}/partners/reject/${partnerId}`, {}, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
       alert("Partner rejected");
       fetchPartners();
     } catch (err) {
       console.error(err);
-      alert("Failed to reject partner");
+      if (err.response?.status === 403) {
+        alert("Access denied. Admin privileges required.");
+      } else {
+        alert("Failed to reject partner");
+      }
     }
   };
 
@@ -77,15 +144,24 @@ function AdminPanel() {
     }
 
     try {
+      const token = localStorage.getItem("token");
       await axios.put(`${API}/bookings/assign/${bookingId}`, {
         partnerId,
+      }, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       });
 
       alert("Booking assigned successfully");
       fetchBookings();
     } catch (err) {
       console.error(err);
-      alert("Failed to assign booking");
+      if (err.response?.status === 403) {
+        alert("Access denied. Admin privileges required.");
+      } else {
+        alert("Failed to assign booking");
+      }
     }
   };
 
@@ -98,6 +174,27 @@ function AdminPanel() {
           Admin Dashboard
         </h1>
 
+      {loading && (
+        <p style={{ color: "#ffffff", textAlign: "center", padding: "20px" }}>
+          Loading...
+        </p>
+      )}
+
+      {error && (
+        <div style={{
+          padding: "16px",
+          background: "#f8d7da",
+          color: "#721c24",
+          borderRadius: "8px",
+          marginBottom: "16px",
+          textAlign: "center"
+        }}>
+          {error}
+        </div>
+      )}
+
+      {!loading && !error && (
+        <>
       {/* ================= PARTNERS ================= */}
       <h2 className="section-title" style={{ color: "#ffffff", marginTop: "0" }}>Partners</h2>
 
@@ -293,6 +390,8 @@ function AdminPanel() {
           </div>
         ))}
       </div>
+        </>
+      )}
       </div>
     </div>
   );

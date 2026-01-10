@@ -90,6 +90,7 @@ function PartnerDashboard() {
   /* ================= LOGOUT ================= */
   const handleLogout = () => {
     localStorage.removeItem("token");
+    localStorage.removeItem("partner");
     navigate("/partner/login");
   };
 
