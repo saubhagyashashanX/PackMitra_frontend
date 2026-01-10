@@ -50,46 +50,68 @@ export const loginPartner = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    const partner = await Partner.findOne({ email });
-    if (!partner) {
+    // Find partner - get full document including password for verification
+    const partnerDoc = await Partner.findOne({ email });
+    if (!partnerDoc) {
       return res.status(404).json({ message: "Partner not found" });
     }
 
-    if (partner.status === "pending") {
+    if (partnerDoc.status === "pending") {
       return res.status(403).json({
         message: "Your account is under review. Please wait for admin approval.",
       });
     }
 
-    if (partner.status === "rejected") {
+    if (partnerDoc.status === "rejected") {
       return res.status(403).json({
         message: "Your account has been rejected. Please contact support.",
       });
     }
 
-    const isMatch = await bcrypt.compare(password, partner.password);
+    const isMatch = await bcrypt.compare(password, partnerDoc.password);
     if (!isMatch) {
       return res.status(401).json({ message: "Invalid credentials" });
     }
 
-    // Get role from partner document, default to "partner"
-    const role = partner.role || "partner";
+    // Convert Mongoose document to plain object to ensure all fields are accessible
+    const partner = partnerDoc.toObject ? partnerDoc.toObject() : partnerDoc;
+    
+    // IMPORTANT: Read role directly from MongoDB document
+    // Explicitly check if role is "admin" - if not, default to "partner"
+    // This ensures role from MongoDB is properly read and included in response
+    const role = partner.role === "admin" ? "admin" : "partner";
+    
+    // Debug log to verify role is being read from MongoDB
+    console.log("Login - Partner from DB:", {
+      email: partner.email,
+      roleFromDB: partner.role,
+      roleUsed: role,
+      status: partner.status,
+      verified: partner.verified,
+      _id: partner._id
+    });
 
     const token = jwt.sign(
-      { id: partner._id, role: role },
+      { id: partner._id.toString(), role: role },
       process.env.JWT_SECRET || "secret",
       { expiresIn: "1d" }
     );
 
     // Return partner data without sensitive information
+    // CRITICAL: Explicitly include role, status, and verified fields
+    // Ensure role is included even if undefined/null in DB (defaults to "partner")
     const partnerData = {
-      _id: partner._id,
-      email: partner.email,
-      role: role,
-      status: partner.status,
-      companyName: partner.companyName,
-      ownerName: partner.ownerName
+      _id: partner._id.toString(),
+      email: partner.email || "",
+      role: role, // MUST be "admin" if set in MongoDB, otherwise "partner"
+      status: partner.status || "pending",
+      verified: partner.verified !== undefined ? partner.verified : false,
+      companyName: partner.companyName || "",
+      ownerName: partner.ownerName || ""
     };
+
+    // Debug log to verify response data
+    console.log("Login response - partnerData:", JSON.stringify(partnerData));
 
     res.json({
       message: "Login successful",
